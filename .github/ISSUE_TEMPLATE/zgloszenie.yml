@@ -30,13 +30,13 @@ body:
         - "Najlepsi ludzie (rekordziści, zwycięzcy) / The best humans (record holders, winners)"
         - "Eksperci lub zawodowcy / Experts or professionals"
         - "Typowi ludzie / Typical people"
-        - "Brak pomiaru ludzi / No human measurement"
+        - "Brak wyniku człowieka / No human result"
     validations:
       required: true
   - type: input
     id: wynik_ludzi
     attributes:
-      label: "Wynik ludzi / Human result"
+      label: "Wynik człowieka / Human result"
       placeholder: "np. najlepszy człowiek 95%"
     validations:
       required: false
