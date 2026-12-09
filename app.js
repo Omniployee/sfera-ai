@@ -6,128 +6,129 @@
 const T = {
   pl: {
     tytul: "Umiejętności człowieka a wyniki AI w badaniach",
-    lead: "Każda ludzka umiejętność to punkt na sferze. Przerywana sfera to poziom najlepszych ludzi (1). Znak przy każdej umiejętności pokazuje, co wiadomo o wyniku AI w badaniach: dokładną wartość, przedział albo tylko stronę sfery, po której leży wynik.",
+    lead: "Każda umiejętność człowieka to punkt na sferze. Przerywana sfera to najlepszy wynik człowieka (1). Znak przy każdej umiejętności pokazuje, co wiadomo o wyniku AI w badaniach: dokładną wartość, przedział albo tylko stronę sfery, po której leży wynik.",
     sferaH: "Sfera umiejętności", fail: "Widok 3D nie załadował się w tej przeglądarce. Wszystkie wyniki i źródła są na liście poniżej.",
     obrot: "Obrót", szare: "Wszystkie etykiety", reset: "Widok ogólny",
-    listaH: "Porównane z najlepszymi ludźmi",
-    listaSub: "Pełna strzałka: badanie podaje wynik najlepszych ludzi. Każdy wpis ma wynik AI, wynik najlepszych ludzi, obliczenie i źródła. Kliknij wpis, żeby obrócić sferę do tej umiejętności.",
-    posH: "Porównane z typowymi ludźmi lub ekspertami",
-    posSub: "Te badania nie podają wyniku najlepszych ludzi. Pokazujemy przedział, jeśli da się go wyliczyć z liczb w badaniu, a w pozostałych przypadkach mgłę po właściwej stronie sfery.",
+    listaH: "W porównaniu z najlepszymi wynikami człowieka",
+    listaSub: "Te badania podają najlepszy wynik osiągnięty przez człowieka, więc strzałka pokazuje dokładną odległość. Przy każdym wpisie znajdziesz oba wyniki, sposób obliczenia i źródła. Kliknij wpis, a sfera obróci się do tej umiejętności.",
+    posH: "W porównaniu z typowymi wynikami człowieka lub ekspertów",
+    posSub: "Te badania nie podają najlepszego wyniku człowieka. Pokazujemy przedział, jeśli da się go wyliczyć z liczb w badaniu, a w pozostałych przypadkach mgłę po właściwej stronie sfery.",
     niezwH: "Niezweryfikowane: ogłoszone, jeszcze bez recenzji",
     niezwSub: "Wyniki potencjalnie bardzo znaczące, ale jeszcze niesprawdzone przez recenzentów. Pokazujemy je w osobnym kolorze.",
-    szareH: "Szare: badania bez pomiaru ludzi",
-    szareSub: "Te badania mierzyły tylko systemy AI, więc nie ma z czym porównać wyniku.",
+    szareH: "Szare: badania, w których brak wyniku człowieka",
+    szareSub: "Te badania mierzyły tylko systemy AI, więc nie ma wyniku człowieka do porównania.",
     metodaH: "Jak czytać sferę",
     zglosH: "Zaproponuj umiejętność lub wynik",
-    obliczenie: "Obliczenie", ludzie: "Ludzie", porownanie: "Porównanie z",
+    obliczenie: "Obliczenie", ludzie: "Wynik człowieka", porownanie: "Porównanie z",
     najnowszy: "najnowszy", wczesniej: "wcześniej", inny: "inny pomiar",
     ok: "zweryfikowane", czesc: "częściowo zweryfikowane", lean: "sprawdzone w Lean, bez recenzji",
     szczegoly: "Szczegóły i źródła ↓", zamknij: "Zamknij",
     znak: { strzalka: "pełna strzałka", przedzial: "przedział", poza: "mgła poza sferą", wewnatrz: "mgła wewnątrz sfery", powierzchnia: "mgła na powierzchni sfery", szary: "szary punkt", niezw: "mgła niezweryfikowana" },
-    wart: { poza: "> najlepszych", wewnatrz: "< ludzi z badania", powierzchnia: "> ludzi z badania", szary: "brak pomiaru ludzi", niezw: "niezweryfikowane" },
+    wart: { poza: "powyżej najlepszego wyniku człowieka", wewnatrz: "poniżej wyniku człowieka w badaniu", powierzchnia: "powyżej wyniku człowieka w badaniu", szary: "brak wyniku człowieka", niezw: "niezweryfikowane" },
     opis: {
-      przedzial: "Wynik AI wobec najlepszych ludzi leży w tym przedziale. Dolna granica = wynik AI ÷ 100% testu, górna = wynik AI ÷ wynik grupy z badania.",
-      poza: "Wynik AI wyższy niż wynik najlepszych ludzi; badanie nie podaje liczby.",
-      wewnatrz: "Wynik AI niższy niż wynik ludzi z badania, więc też niższy niż najlepszych; badanie nie podaje liczby.",
-      powierzchnia: "Wynik AI wyższy niż wynik ludzi z badania. Badanie nie mówi, czy wyższy niż wynik najlepszych, więc mgła leży po obu stronach sfery.",
-      szary: "Badanie nie mierzyło ludzi.",
-      niezw: "Ogłoszone wyniki, jeszcze niezrecenzowane. Jeśli się potwierdzą, oznaczają wynik wyższy niż dotychczasowy najlepszy wynik ludzi w tych problemach; dlatego mgła leży poza sferą, w osobnym kolorze."
+      przedzial: "Wynik AI względem najlepszego wyniku człowieka leży w tym przedziale. Dolna granica = wynik AI ÷ 100% testu, górna = wynik AI ÷ wynik grupy z badania.",
+      poza: "Wynik AI wyższy niż najlepszy wynik człowieka; badanie nie podaje liczby.",
+      wewnatrz: "Wynik AI niższy niż wynik człowieka w badaniu, więc też niższy niż najlepszy wynik człowieka; badanie nie podaje liczby.",
+      powierzchnia: "Wynik AI wyższy niż wynik człowieka w badaniu. Badanie nie mówi, czy wyższy niż najlepszy wynik człowieka, więc mgła leży po obu stronach sfery.",
+      szary: "W badaniu brak wyniku człowieka.",
+      niezw: "Ogłoszone wyniki, jeszcze bez recenzji. Jeśli się potwierdzą, oznaczają wynik wyższy niż dotychczasowy najlepszy wynik człowieka w tych problemach; dlatego mgła leży poza sferą, w osobnym kolorze."
     },
     leg: [
-      ["sfera", "Przerywana sfera = 1 = najlepsi ludzie", "poziom osób lub zespołów, które najlepiej opanowały daną umiejętność"],
-      ["strzalka", "Pełna strzałka: dokładna wartość", "długość = wynik AI ÷ wynik najlepszych ludzi w tym samym badaniu"],
-      ["starszy", "Znacznik i jaśniejszy odcinek", "starszy, niższy wynik i zmiana od tamtej pory"],
-      ["przedzial", "Przedział", "test w %, porównanie z typowymi ludźmi lub ekspertami; wartość leży między granicami"],
-      ["poza", "Mgła poza sferą", "wynik AI wyższy niż najlepszych ludzi, bez liczby"],
-      ["wewnatrz", "Mgła wewnątrz sfery", "wynik AI niższy niż ludzi z badania, bez liczby"],
-      ["powierzchnia", "Mgła na powierzchni sfery", "wynik AI wyższy niż typowych ludzi lub ekspertów; nie wiadomo, czy wyższy niż najlepszych"],
-      ["szary", "Szary punkt", "badanie nie mierzyło ludzi"],
+      ["sfera", "Przerywana sfera = 1 = najlepszy wynik człowieka", "wynik osób lub zespołów, które najlepiej opanowały daną umiejętność"],
+      ["strzalka", "Pełna strzałka: dokładna wartość", "długość = wynik AI ÷ najlepszy wynik człowieka w tym samym badaniu"],
+      ["starszy", "Znacznik i jaśniejszy odcinek", "wcześniejszy, niższy wynik i przyrost od niego"],
+      ["przedzial", "Przedział", "test w %, porównanie z typowym wynikiem człowieka lub ekspertów; wartość leży między granicami"],
+      ["poza", "Mgła poza sferą", "wynik AI wyższy niż najlepszy wynik człowieka, bez liczby"],
+      ["wewnatrz", "Mgła wewnątrz sfery", "wynik AI niższy niż wynik człowieka w badaniu, bez liczby"],
+      ["powierzchnia", "Mgła na powierzchni sfery", "wynik AI wyższy niż typowy wynik człowieka lub ekspertów; nie wiadomo, czy wyższy niż najlepszy"],
+      ["szary", "Szary punkt", "w badaniu brak wyniku człowieka"],
       ["niezw", "Fioletowa mgła: niezweryfikowane", "ogłoszone wyniki, potencjalnie znaczące, jeszcze bez recenzji"]
     ],
-    pasmaH: [["ponad", "wynik AI wyższy niż najlepszych ludzi"], ["zawod", "wynik AI co najmniej na poziomie ludzi z badania, bez dowodu, że wyższy niż najlepszych"], ["ponizej", "wynik AI niższy niż ludzi w badaniu"]],
-    statA: "umiejętności z badaniami i źródłami", statB: "porównane z najlepszymi ludźmi", statC: "z przedziałem lub mgłą", statD: "bez pomiaru ludzi", statE: "niezweryfikowane",
+    pasmaH: [["ponad", "wynik AI wyższy niż najlepszy wynik człowieka"], ["zawod", "wynik AI co najmniej na poziomie wyniku człowieka w badaniu, bez dowodu, że wyższy niż najlepszy"], ["ponizej", "wynik AI niższy niż wynik człowieka w badaniu"]],
+    statA: "umiejętności z badaniami i źródłami", statB: "w porównaniu z najlepszym wynikiem człowieka", statC: "z przedziałem lub mgłą", statD: "brak wyniku człowieka", statE: "niezweryfikowane",
     metoda: [
-      ["Skala", "1 to poziom najlepszych ludzi w danej umiejętności: osób lub zespołów, które opanowały ją najlepiej, np. zwycięzców olimpiady albo rekordzistów. Długość pełnej strzałki = wynik AI ÷ wynik najlepszych ludzi w tym samym badaniu."],
-      ["Przedział", "Gdy test podaje wynik w procentach, a badanie porównuje AI z typowymi ludźmi lub ekspertami, wynik najlepszych ludzi nie może być niższy niż średnia tej grupy ani wyższy niż 100%. Stąd obie granice: wynik AI ÷ 100% i wynik AI ÷ wynik grupy. Przykład: emocje, 81 ÷ 100 = 0,81 oraz 81 ÷ 56 = 1,45."],
-      ["Mgła", "Mgła zastępuje liczbę, której badanie nie podaje. Pokazuje tylko, po której stronie sfery najlepszych ludzi leży wynik AI. Jej długość i jasność nie są pomiarem."],
-      ["Mgła na powierzchni", "Wynik AI był wyższy niż wynik typowych ludzi lub ekspertów, ale nikt nie porównał go z najlepszymi. Prawdziwa wartość może leżeć po obu stronach sfery, więc mgła przechodzi przez jej powierzchnię."],
-      ["Niezweryfikowane", "Fioletowy kolor oznacza wyniki ogłoszone, ale jeszcze niezrecenzowane, np. nowe dowody w badaniach matematycznych. Mogą być bardzo znaczące, dlatego je pokazujemy, ale osobno od wyników sprawdzonych. Kolor zmieni się po recenzji."],
-      ["Kilka wyników", "Pełna strzałka to najnowsze badanie. Starszy niższy wynik to cienki znacznik, a odcinek od niego do najnowszego wyniku ma jaśniejszy odcień. Starszy wyższy wynik to blade przedłużenie strzałki."],
-      ["Czego tu nie ma", "Kierunki punktów na sferze i podział na grupy to decyzja graficzna, nie dane. Ludzkich umiejętności jest znacznie więcej niż 18. „Zweryfikowane” znaczy, że liczbę sprawdzono w źródle pierwotnym; „częściowo”, że potwierdza ją tylko część źródeł."]
+      ["Skala", "Wartość 1 to najlepszy wynik człowieka w danej umiejętności, czyli wynik osób lub zespołów, które opanowały ją najlepiej, np. zwycięzców olimpiad czy rekordzistów. Długość pełnej strzałki to wynik AI podzielony przez najlepszy wynik człowieka w tym samym badaniu."],
+      ["Przedział", "Gdy test podaje wynik w procentach, a badanie porównuje AI z typowymi wynikami człowieka lub ekspertów, najlepszy wynik człowieka mieści się między średnią tej grupy a 100%. Stąd dwie granice: wynik AI ÷ 100% oraz wynik AI ÷ wynik grupy. Przykład dla emocji: 81 ÷ 100 = 0,81 i 81 ÷ 56 = 1,45."],
+      ["Mgła", "Mgłę pokazujemy, gdy badanie nie podaje liczby. Pokazuje tylko, czy wynik AI jest powyżej, czy poniżej najlepszego wyniku człowieka. Jej długość i jasność nie są pomiarem."],
+      ["Mgła na powierzchni", "Wynik AI jest wyższy niż typowy wynik człowieka lub ekspertów, ale nikt nie porównał go z najlepszym. Może leżeć po obu stronach sfery, więc mgła przechodzi przez jej powierzchnię."],
+      ["Niezweryfikowane", "Fiolet oznacza wyniki ogłoszone, ale jeszcze bez recenzji, np. nowe dowody matematyczne. Pokazujemy je, bo mogą być bardzo ważne, ale osobno od wyników sprawdzonych. Po recenzji kolor się zmieni."],
+      ["Kilka wyników", "Pełna strzałka pokazuje najnowsze badanie. Wcześniejszy, niższy wynik to cienki znacznik, a jaśniejszy odcinek pokazuje przyrost od niego. Wcześniejszy, wyższy wynik to blade przedłużenie strzałki."],
+      ["Czego tu nie ma", "Położenie punktów na sferze i podział na grupy to decyzja graficzna, a nie dane. Umiejętności człowieka jest znacznie więcej niż pokazane tutaj. „Zweryfikowane” znaczy, że liczbę sprawdzono w źródle pierwotnym, a „częściowo”, że potwierdza ją tylko część źródeł."]
     ],
     zglos: [
-      ["Jak to działa", "Każdy może zaproponować nową umiejętność albo nowszy wynik. Wymagany jest link do badania, które podaje wynik AI i wynik ludzi. Propozycja trafia do kolejki i pojawia się na stronie dopiero po sprawdzeniu źródła przez moderatora."],
-      ["Co jest potrzebne", "Nazwa umiejętności, wynik AI, z kim porównano wynik AI (najlepsi ludzie, eksperci, typowi ludzie, brak), wynik ludzi, data badania i link do źródła. Propozycje bez źródła są odrzucane."]
+      ["Jak to działa", "Każdy może zaproponować nową umiejętność albo nowszy wynik. Wymagany jest link do badania, które podaje wynik AI i wynik człowieka. Propozycja trafia do kolejki i pojawia się na stronie dopiero po sprawdzeniu źródła przez moderatora."],
+      ["Co jest potrzebne", "Nazwa umiejętności, wynik AI, z jakim wynikiem człowieka go porównano (najlepszy, ekspertów, typowy, brak), wynik człowieka, data badania i link do źródła. Propozycje bez źródła są odrzucane."]
     ],
     zglosBtn: "Otwórz formularz zgłoszenia", zglosBrak: "Formularz zgłoszeń będzie dostępny wkrótce.",
-    stopka: d => [`Stan danych: ${d}. Strona pokazuje tylko liczby podparte badaniami; każda ma źródło.`, "Kierunki na sferze i grupy umiejętności to decyzja graficzna, nie dane. Grafika 3D: three.js (licencja MIT)."],
+    blad: "Błąd na stronie? Zgłoś go tutaj",
+    stopka: d => [`Stan danych: ${d}. Strona pokazuje tylko liczby podparte badaniami; każda ma źródło.`, "Położenie punktów na sferze i grupy umiejętności to decyzja graficzna, nie dane. Strona nie używa ciasteczek ani nie zapisuje niczego w przeglądarce; liczbę odwiedzin zlicza GoatCounter, bez ciasteczek. Grafika 3D: three.js (licencja MIT)."],
     mies: ["sty","lut","mar","kwi","maj","cze","lip","sie","wrz","paź","lis","gru"]
   },
   en: {
     tytul: "Human skills vs AI results in studies",
-    lead: "Each human skill is a point on a sphere. The dashed sphere is the level of the best humans (1). The mark at each skill shows what is known about the AI result in studies: an exact value, an interval, or only the side of the sphere the result lies on.",
+    lead: "Each human skill is a point on a sphere. The dashed sphere is the best human result (1). The mark at each skill shows what is known about the AI result in studies: an exact value, an interval, or only the side of the sphere the result lies on.",
     sferaH: "Skill sphere", fail: "The 3D view could not load in this browser. Every result and source is in the list below.",
     obrot: "Rotate", szare: "All labels", reset: "Overview",
-    listaH: "Compared with the best humans",
-    listaSub: "Solid arrow: the study reports the best humans' result. Each entry has the AI result, the best humans' result, the calculation and sources. Click an entry to turn the sphere to that skill.",
-    posH: "Compared with typical people or experts",
-    posSub: "These studies do not report the best humans' result. We show an interval where the study's numbers allow one, and otherwise a haze on the correct side of the sphere.",
+    listaH: "Compared with the best human results",
+    listaSub: "These studies report the best result achieved by humans, so the arrow shows the exact distance. Each entry lists both results, the calculation and sources. Click an entry to turn the sphere to that skill.",
+    posH: "Compared with typical human or expert results",
+    posSub: "These studies do not report the best human result. We show an interval where the study's numbers allow one, and otherwise a haze on the correct side of the sphere.",
     niezwH: "Unverified: announced, not yet peer-reviewed",
     niezwSub: "Potentially very significant results that reviewers have not yet checked. We show them in a separate colour.",
-    szareH: "Grey: studies without a human measurement",
-    szareSub: "These studies measured AI systems only, so there is nothing to compare the result with.",
+    szareH: "Grey: studies with no human result",
+    szareSub: "These studies measured AI systems only, so there is no human result to compare with.",
     metodaH: "How to read the sphere",
     zglosH: "Suggest a skill or a result",
-    obliczenie: "Calculation", ludzie: "Humans", porownanie: "Compared with",
+    obliczenie: "Calculation", ludzie: "Human result", porownanie: "Compared with",
     najnowszy: "newest", wczesniej: "earlier", inny: "other measure",
     ok: "verified", czesc: "partly verified", lean: "checked in Lean, not peer-reviewed",
     szczegoly: "Details and sources ↓", zamknij: "Close",
     znak: { strzalka: "solid arrow", przedzial: "interval", poza: "haze outside the sphere", wewnatrz: "haze inside the sphere", powierzchnia: "haze on the sphere's surface", szary: "grey point", niezw: "unverified haze" },
-    wart: { poza: "> best humans", wewnatrz: "< humans in study", powierzchnia: "> humans in study", szary: "no human measurement", niezw: "unverified" },
+    wart: { poza: "above the best human result", wewnatrz: "below the human result in the study", powierzchnia: "above the human result in the study", szary: "no human result", niezw: "unverified" },
     opis: {
-      przedzial: "The AI result relative to the best humans lies in this interval. Lower bound = AI result ÷ 100% of the test, upper bound = AI result ÷ the study group's result.",
-      poza: "AI result higher than the best humans' result; the study gives no number.",
-      wewnatrz: "AI result lower than the result of the humans in the study, so also lower than the best humans'; the study gives no number.",
-      powierzchnia: "AI result higher than the result of the humans in the study. The study does not say whether it is higher than the best humans', so the haze lies on both sides of the sphere.",
-      szary: "The study did not measure humans.",
+      przedzial: "The AI result relative to the best human result lies in this interval. Lower bound = AI result ÷ 100% of the test, upper bound = AI result ÷ the study group's result.",
+      poza: "AI result higher than the best human result; the study gives no number.",
+      wewnatrz: "AI result lower than the human result in the study, so also lower than the best human result; the study gives no number.",
+      powierzchnia: "AI result higher than the human result in the study. The study does not say whether it is higher than the best human result, so the haze lies on both sides of the sphere.",
+      szary: "The study has no human result.",
       niezw: "Announced results, not yet peer-reviewed. If confirmed, they mean a result higher than the previous best human result on these problems; hence the haze lies outside the sphere, in a separate colour."
     },
     leg: [
-      ["sfera", "Dashed sphere = 1 = the best humans", "the level of the people or teams who have mastered the skill best"],
-      ["strzalka", "Solid arrow: exact value", "length = AI result ÷ best humans' result in the same study"],
-      ["starszy", "Marker and lighter segment", "an older, lower result and the change since then"],
-      ["przedzial", "Interval", "test scored in %, compared with typical people or experts; the value lies between the bounds"],
-      ["poza", "Haze outside the sphere", "AI result higher than the best humans', no number"],
-      ["wewnatrz", "Haze inside the sphere", "AI result lower than the humans' in the study, no number"],
-      ["powierzchnia", "Haze on the sphere's surface", "AI result higher than typical people's or experts'; unknown whether higher than the best humans'"],
-      ["szary", "Grey point", "the study did not measure humans"],
+      ["sfera", "Dashed sphere = 1 = the best human result", "the result of the people or teams who have mastered the skill best"],
+      ["strzalka", "Solid arrow: exact value", "length = AI result ÷ best human result in the same study"],
+      ["starszy", "Marker and lighter segment", "an earlier, lower result and the gain since then"],
+      ["przedzial", "Interval", "test scored in %, compared with a typical human or expert result; the value lies between the bounds"],
+      ["poza", "Haze outside the sphere", "AI result higher than the best human result, no number"],
+      ["wewnatrz", "Haze inside the sphere", "AI result lower than the human result in the study, no number"],
+      ["powierzchnia", "Haze on the sphere's surface", "AI result higher than a typical human or expert result; unknown whether higher than the best"],
+      ["szary", "Grey point", "the study has no human result"],
       ["niezw", "Violet haze: unverified", "announced results, potentially significant, not yet peer-reviewed"]
     ],
-    pasmaH: [["ponad", "AI result higher than the best humans'"], ["zawod", "AI result at least at the level of the humans in the study, with no evidence it is higher than the best humans'"], ["ponizej", "AI result lower than the humans' in the study"]],
-    statA: "skills with studies and sources", statB: "compared with the best humans", statC: "with an interval or haze", statD: "without a human measurement", statE: "unverified",
+    pasmaH: [["ponad", "AI result higher than the best human result"], ["zawod", "AI result at least at the level of the human result in the study, with no evidence it is higher than the best"], ["ponizej", "AI result lower than the human result in the study"]],
+    statA: "skills with studies and sources", statB: "compared with the best human result", statC: "with an interval or haze", statD: "no human result", statE: "unverified",
     metoda: [
-      ["The scale", "1 is the level of the best humans at a skill: the people or teams who have mastered it best, such as olympiad winners or record holders. Solid arrow length = AI result ÷ best humans' result in the same study."],
-      ["Interval", "When a test is scored in percent and the study compares AI with typical people or experts, the best humans' result cannot be lower than that group's average or higher than 100%. Hence both bounds: AI result ÷ 100% and AI result ÷ the group's result. Example: emotions, 81 ÷ 100 = 0.81 and 81 ÷ 56 = 1.45."],
-      ["Haze", "Haze stands in for a number the study does not give. It shows only which side of the best-humans sphere the AI result lies on. Its length and brightness are not measurements."],
-      ["Haze on the surface", "The AI result was higher than typical people's or experts', but nobody compared it with the best humans. The true value may lie on either side of the sphere, so the haze crosses its surface."],
-      ["Unverified", "Violet marks results that were announced but not yet peer-reviewed, such as new proofs in mathematical research. They may be very significant, so we show them, but apart from checked results. The colour will change after review."],
-      ["Several results", "The solid arrow is the newest study. An older, lower result is a thin marker, and the segment from it to the newest result is a lighter shade. An older, higher result is a faint extension of the arrow."],
-      ["What is not here", "The directions of points on the sphere and the grouping are a design choice, not data. There are far more human skills than 18. \"Verified\" means the number was checked in the primary source; \"partly\" means only some sources confirm it."]
+      ["The scale", "The value 1 is the best human result at a skill: the result of the people or teams who have mastered it best, such as olympiad winners or record holders. The solid arrow's length is the AI result divided by the best human result in the same study."],
+      ["Interval", "When a test is scored in percent and the study compares AI with typical human or expert results, the best human result lies between that group's average and 100%. Hence two bounds: AI result ÷ 100% and AI result ÷ the group's result. Example for emotions: 81 ÷ 100 = 0.81 and 81 ÷ 56 = 1.45."],
+      ["Haze", "We show haze when a study gives no number. It shows only whether the AI result is above or below the best human result. Its length and brightness are not measurements."],
+      ["Haze on the surface", "The AI result is higher than a typical human or expert result, but nobody compared it with the best. It may lie on either side of the sphere, so the haze crosses its surface."],
+      ["Unverified", "Violet marks results that were announced but not yet peer-reviewed, such as new mathematical proofs. We show them because they may be very important, but apart from checked results. The colour will change after review."],
+      ["Several results", "The solid arrow shows the newest study. An earlier, lower result is a thin marker, and the lighter segment shows the gain since then. An earlier, higher result is a faint extension of the arrow."],
+      ["What is not here", "The positions of points on the sphere and the grouping are a design choice, not data. There are far more human skills than shown here. \"Verified\" means the number was checked in the primary source; \"partly\" means only some sources confirm it."]
     ],
     zglos: [
       ["How it works", "Anyone can suggest a new skill or a newer result. A link to a study reporting both the AI result and the human result is required. Suggestions go into a queue and appear on the page only after a moderator has checked the source."],
-      ["What is needed", "Skill name, AI result, whom the AI result was compared with (best humans, experts, typical people, none), human result, study date and a source link. Suggestions without a source are rejected."]
+      ["What is needed", "Skill name, AI result, which human result it was compared with (best, expert, typical, none), the human result, study date and a source link. Suggestions without a source are rejected."]
     ],
     zglosBtn: "Open the suggestion form", zglosBrak: "The suggestion form will be available soon.",
-    stopka: d => [`Data as of ${d}. The page shows only numbers backed by studies; each has a source.`, "Directions on the sphere and skill groups are a design choice, not data. 3D graphics: three.js (MIT licence)."],
+    blad: "Found an error on the page? Report it",
+    stopka: d => [`Data as of ${d}. The page shows only numbers backed by studies; each has a source.`, "Point positions on the sphere and skill groups are a design choice, not data. The page uses no cookies and stores nothing in your browser; visits are counted by GoatCounter, without cookies. 3D graphics: three.js (MIT licence)."],
     mies: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
   }
 };
 
 const qs = new URLSearchParams(location.search);
-let lang = qs.get("lang");
-try { lang = lang || localStorage.getItem("sfera-lang"); } catch (e) {}
-lang = lang || ((navigator.language || "pl").startsWith("pl") ? "pl" : "en");
+/* język: z adresu (?lang=en) albo z ustawień przeglądarki; nic nie jest zapisywane */
+let lang = qs.get("lang") || ((navigator.language || "").toLowerCase().startsWith("pl") ? "pl" : "en");
 if (!T[lang]) lang = "pl";
 
 const $ = s => document.querySelector(s);
@@ -230,6 +231,7 @@ function renderTexts() {
   $("#zglosBtn").innerHTML = KONFIG.repo
     ? `<a class="btn" rel="noopener" target="_blank" href="https://github.com/${esc(KONFIG.repo)}/issues/new?template=zgloszenie.yml">${esc(t.zglosBtn)}</a>`
     : `<span class="sub">${esc(t.zglosBrak)}</span>`;
+  $("#bladLink").innerHTML = KONFIG.repo ? `<a rel="noopener" target="_blank" href="https://github.com/${esc(KONFIG.repo)}/issues/new?template=blad.yml">${esc(t.blad)}</a>` : "";
   $("#stopka").innerHTML = t.stopka(parseInt(KONFIG.dataDanych.slice(8), 10) + " " + dat(KONFIG.dataDanych.slice(0, 7))).map(p => `<p>${esc(p)}</p>`).join("");
 
   if (sel >= 0) markList(sel);
@@ -264,7 +266,7 @@ document.addEventListener("click", e => {
     select(+h.dataset.i);
   }
   const lb = e.target.closest(".lang button");
-  if (lb) { lang = lb.dataset.lang; try { localStorage.setItem("sfera-lang", lang); } catch (er) {} renderTexts(); if (sel >= 0) select(sel, { keepView: true }); }
+  if (lb) { lang = lb.dataset.lang; renderTexts(); if (sel >= 0) select(sel, { keepView: true }); }
 });
 
 /* ---------- 3D ---------- */

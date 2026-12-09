@@ -15,7 +15,7 @@
 const KONFIG = {
   // Po założeniu konta GitHub wpisz tu "twoj-login/nazwa-repozytorium",
   // np. "kowalski/sfera". Wtedy na stronie pojawi się przycisk zgłoszeń.
-  repo: "",
+  repo: "Omniployee/sfera-ai",
   dataDanych: "2026-12-09"
 };
 
@@ -71,9 +71,9 @@ const GRUPY = {
 };
 
 const PASMA = {
-  ponad: { pl: "Powyżej najlepszych ludzi", en: "Above the best humans" },
-  zawod: { pl: "Co najmniej na poziomie ludzi", en: "At least at human level" },
-  ponizej: { pl: "Poniżej ludzi", en: "Below humans" },
+  ponad: { pl: "Powyżej najlepszego wyniku człowieka", en: "Above the best human result" },
+  zawod: { pl: "Na poziomie wyników człowieka", en: "At human level" },
+  ponizej: { pl: "Poniżej wyników człowieka", en: "Below human results" },
   niezw: { pl: "Niezweryfikowane", en: "Unverified" }
 };
 
@@ -98,7 +98,7 @@ const UMIEJETNOSCI = [
         obl: "35 ÷ 42 = 0,83", src: ["dmimo"] },
       { data: "2026-09", w: null, rola: "inny", status: "czesc",
         ai: { pl: "97,6–98% w FrontierMath Tier 4 (GPT-6 Astra, dane producenta)", en: "97.6–98% on FrontierMath Tier 4 (GPT-6 Astra, vendor-reported)" },
-        ludzie: { pl: "Brak pomiaru ludzi, więc ten wynik nie wpływa na długość strzałki", en: "No human measurement, so this result does not set the arrow length" },
+        ludzie: { pl: "Brak wyniku człowieka, więc ten wynik nie wpływa na długość strzałki", en: "No human result, so this result does not set the arrow length" },
         src: ["astra", "metr"] }
     ],
     uwaga: { pl: "Wynik z 2026 r. potwierdzony przez AFP; komunikatu IMO jeszcze nie sprawdziliśmy.", en: "The 2026 result is reported by AFP; the official IMO statement has not been checked yet." }
@@ -225,7 +225,7 @@ const UMIEJETNOSCI = [
     wyniki: [
       { data: "2026-11", rola: "najnowszy", status: "lean", ai: { pl: "Dowód hipotezy Riemanna i uogólnionej hipotezy Riemanna (GRH) dla funkcji L Dirichleta w formie kodu Lean; przedstawił L. Alpöge (Anthropic) z użyciem Claude. Kod sprawdzony niezależnie, brak recenzji i dowodu czytelnego dla ludzi", en: "Proof of the Riemann hypothesis and GRH for Dirichlet L-functions as Lean code; presented by L. Alpöge (Anthropic) using Claude. Code checked independently; no peer review and no human-readable proof yet" }, src: ["rh", "leanrh", "rubin"] },
       { data: "2026-10", rola: "inny", status: "czesc", ai: { pl: "Quasi-hipoteza Riemanna (zera w pasie 1/12–11/12; wersja 1/8–7/8 sprawdzona w Lean); model OpenAI. Według Quanta większość ekspertów uważa wynik za poprawny", en: "Quasi-Riemann hypothesis (zeros in the strip 1/12–11/12; the 1/8–7/8 version checked in Lean); OpenAI model. Per Quanta most experts consider it correct" }, src: ["oaimath", "quantarh"] },
-      { data: "2026-08", rola: "inny", status: "czesc", ai: { pl: "Udział zer funkcji dzeta na prostej krytycznej: co najmniej 67,2%; dotychczasowy rekord ludzi 41,6%. Sprawdzone w Lean; źródłem jest firma, brak recenzji", en: "Share of zeta zeros on the critical line: at least 67.2%; previous human record 41.6%. Checked in Lean; source is the company, no peer review" }, src: ["zeta", "zetalean"] },
+      { data: "2026-08", rola: "inny", status: "czesc", ai: { pl: "Udział zer funkcji dzeta na prostej krytycznej: co najmniej 67,2%; dotychczasowy najlepszy wynik człowieka 41,6%. Sprawdzone w Lean; źródłem jest firma, brak recenzji", en: "Share of zeta zeros on the critical line: at least 67.2%; previous best human result 41.6%. Checked in Lean; source is the company, no peer review" }, src: ["zeta", "zetalean"] },
       { data: "2026-05", rola: "inny", status: "ok", ai: { pl: "Kontrprzykład obalający hipotezę Erdősa o odległościach jednostkowych (model wewnętrzny OpenAI); dziewięciu matematyków opublikowało sprawdzoną wersję", en: "Counterexample disproving the Erdős unit distance conjecture (OpenAI internal model); nine mathematicians published a checked version" }, src: ["erdosud", "quantaer"] },
       { data: "2026-07", rola: "inny", status: "czesc", ai: { pl: "Kontrprzykład do hipotezy jakobianowej w wymiarze 3 (L. Alpöge z użyciem Claude Fable 5)", en: "Counterexample to the Jacobian conjecture in dimension 3 (L. Alpöge using Claude Fable 5)" }, src: ["jacx", "jactao"] },
       { data: "2026-05", rola: "inny", status: "czesc", ai: { pl: "9 z 353 otwartych problemów Erdősa rozwiązanych przez agenta Google DeepMind; część rozwiązań okazała się już znana w literaturze", en: "9 of 353 open Erdős problems solved by a Google DeepMind agent; some solutions turned out to be already known" }, src: ["quantaer"] },
