@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Umiejętności człowieka a wyniki AI</title>
+<meta name="claude:search" content="Interaktywna, obracana sfera 3D ludzkich umiejętności na czarnym tle. Strzałki, przedziały i mgła pokazują wyniki AI w badaniach względem wyników najlepszych ludzi (1 = najlepsi), szare punkty to badania bez pomiaru ludzi. Pod sferą lista wyników ze źródłami, opis metody i formularz zgłoszeń; wersja polska i angielska.">
+<meta name="description" content="Obracana sfera ludzkich umiejętności: wyniki AI w badaniach w porównaniu z wynikami najlepszych ludzi. Tylko liczby z badań, każda ze źródłem.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2213%22 fill=%22none%22 stroke=%22%23a3b4cc%22 stroke-dasharray=%223 3%22/%3E%3Cpath d=%22M16 16L26 7%22 stroke=%22%2334d399%22 stroke-width=%223%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styl.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <div>
+      <h1 data-t="tytul">Umiejętności człowieka a wyniki AI w badaniach</h1>
+      <p class="lead" data-t="lead"></p>
+    </div>
+    <div class="lang" role="group" aria-label="Język / Language">
+      <button type="button" data-lang="pl" aria-pressed="true">PL</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="stage wrap" aria-labelledby="h-sfera">
+  <h2 id="h-sfera" class="sr" data-t="sferaH"></h2>
+  <div class="fig" id="fig">
+    <canvas id="cv"></canvas>
+    <div id="leaders"></div>
+    <div id="labels"></div>
+    <div class="fail" id="fail" data-t="fail"></div>
+    <div class="card" id="card" hidden></div>
+    <div class="tools">
+      <button type="button" id="tSpin" aria-pressed="true" data-t="obrot"></button>
+      <button type="button" id="tGray" aria-pressed="true" data-t="szare"></button>
+      <button type="button" id="tReset" data-t="reset"></button>
+    </div>
+  </div>
+  <aside class="legend" id="legend" aria-label="Legenda"></aside>
+</section>
+
+<section class="band" aria-labelledby="h-lista">
+  <div class="wrap">
+    <h2 id="h-lista" data-t="listaH"></h2>
+    <p class="sub" data-t="listaSub"></p>
+    <div id="lista"></div>
+    <h3 class="grh" data-t="posH"></h3>
+    <p class="sub" data-t="posSub"></p>
+    <div id="posrednie"></div>
+    <h3 class="grh" data-t="niezwH"></h3>
+    <p class="sub" data-t="niezwSub"></p>
+    <div id="niezw"></div>
+    <h3 class="grh" data-t="szareH"></h3>
+    <p class="sub" data-t="szareSub"></p>
+    <div id="szara"></div>
+  </div>
+</section>
+
+<section class="band alt" id="metoda" aria-labelledby="h-metoda">
+  <div class="wrap">
+    <h2 id="h-metoda" data-t="metodaH"></h2>
+    <div class="cols" id="metodaTxt"></div>
+  </div>
+</section>
+
+<section class="band" id="zglos" aria-labelledby="h-zglos">
+  <div class="wrap">
+    <h2 id="h-zglos" data-t="zglosH"></h2>
+    <div class="cols" id="zglosTxt"></div>
+    <p id="zglosBtn"></p>
+  </div>
+</section>
+</main>
+
+<footer class="band foot">
+  <div class="wrap" id="stopka"></div>
+</footer>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="dane.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
