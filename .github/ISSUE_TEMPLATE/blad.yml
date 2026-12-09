@@ -1,0 +1,36 @@
+name: "Błąd na stronie / Bug report"
+description: "Zgłoś błąd w danych, tekście lub działaniu strony. Report an error in the data, text or how the page works."
+title: "[Błąd] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Dziękujemy za zgłoszenie! Moderator sprawdzi je i poprawi stronę.
+        Thank you for the report! A moderator will check it and fix the page.
+  - type: input
+    id: gdzie
+    attributes:
+      label: "Gdzie na stronie? / Where on the page?"
+      placeholder: "np. umiejętność „Matematyka konkursowa”, legenda, przycisk EN / e.g. skill name, legend, EN button"
+    validations:
+      required: true
+  - type: textarea
+    id: co
+    attributes:
+      label: "Co jest nie tak? / What is wrong?"
+      description: "Opisz błąd. Jeśli to możliwe, podaj przeglądarkę i urządzenie. / Describe the error. If possible, name your browser and device."
+    validations:
+      required: true
+  - type: input
+    id: zrodlo
+    attributes:
+      label: "Poprawne źródło (opcjonalnie) / Correct source (optional)"
+      placeholder: "https://..."
+    validations:
+      required: false
+  - type: textarea
+    id: uwagi
+    attributes:
+      label: "Uwagi / Notes"
+    validations:
+      required: false
