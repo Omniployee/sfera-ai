@@ -1,0 +1,70 @@
+name: "Zgłoszenie / Suggestion"
+description: "Zaproponuj umiejętność lub nowszy wynik. Suggest a skill or a newer result. Wymagany link do źródła / source link required."
+title: "[Zgłoszenie] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Dziękujemy! Każde zgłoszenie sprawdza moderator. Na stronie pojawi się dopiero po weryfikacji źródła.
+        Thank you! A moderator checks every suggestion. It appears on the page only after the source is verified.
+  - type: input
+    id: umiejetnosc
+    attributes:
+      label: "Umiejętność / Skill"
+      placeholder: "np. Negocjacje / e.g. Negotiation"
+    validations:
+      required: true
+  - type: input
+    id: wynik_ai
+    attributes:
+      label: "Wynik AI / AI result"
+      description: "Liczba, test i nazwa modelu / Number, test and model name"
+      placeholder: "np. 87,8% w ClockBench (model X)"
+    validations:
+      required: true
+  - type: dropdown
+    id: porownanie
+    attributes:
+      label: "Z kim porównano AI? / Whom was AI compared with?"
+      options:
+        - "Najlepsi ludzie (rekordziści, zwycięzcy) / The best humans (record holders, winners)"
+        - "Eksperci lub zawodowcy / Experts or professionals"
+        - "Typowi ludzie / Typical people"
+        - "Brak pomiaru ludzi / No human measurement"
+    validations:
+      required: true
+  - type: input
+    id: wynik_ludzi
+    attributes:
+      label: "Wynik ludzi / Human result"
+      placeholder: "np. najlepszy człowiek 95%"
+    validations:
+      required: false
+  - type: input
+    id: data
+    attributes:
+      label: "Data badania / Study date"
+      placeholder: "RRRR-MM / YYYY-MM"
+    validations:
+      required: true
+  - type: textarea
+    id: zrodla
+    attributes:
+      label: "Link(i) do źródła / Source link(s)"
+      description: "Najlepiej źródło pierwotne: artykuł, raport, oficjalna tablica wyników. / Preferably the primary source: paper, report, official leaderboard."
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: textarea
+    id: uwagi
+    attributes:
+      label: "Uwagi / Notes"
+    validations:
+      required: false
+  - type: checkboxes
+    id: zgoda
+    attributes:
+      label: "Potwierdzenie / Confirmation"
+      options:
+        - label: "Liczby pochodzą ze źródła powyżej, nie z moich szacunków. / The numbers come from the source above, not my own estimates."
+          required: true
